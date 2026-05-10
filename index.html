@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuando la Cámara Hace Click — Taller de Fotografía Online · Ailin Herrera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green:     #2D5A3D;
+    --green-mid: #4A7D5E;
+    --green-lt:  #D6E8DB;
+    --green-xs:  #EAF3EC;
+    --gold:      #8B6E45;
+    --gold-lt:   #F5ECD8;
+    --ivory:     #F7F3EC;
+    --warm:      #EDE8DE;
+    --dark:      #1A1A17;
+    --mid:       #5A5750;
+    --light:     #9A9690;
+    --white:     #FDFBF8;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--ivory); color: var(--dark); font-family: var(--sans); font-weight: 300; overflow-x: hidden; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 92vh;
+    background: var(--green);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 80px 40px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+    top: -200px; right: -200px;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(139,110,69,0.12);
+    bottom: -100px; left: -100px;
+  }
+  .hero-inner { position: relative; z-index: 2; max-width: 760px; }
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+    color: rgba(214,232,219,0.6); margin-bottom: 28px; font-weight: 400;
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 300; line-height: 1.05;
+    color: var(--white); margin-bottom: 20px;
+  }
+  .hero-title em { font-style: italic; color: #C8DDD0; }
+  .hero-tagline {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2.5vw, 24px);
+    font-style: italic;
+    color: rgba(200,221,208,0.75);
+    margin-bottom: 48px; line-height: 1.6;
+  }
+  .hero-pills {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 12px; margin-bottom: 48px;
+  }
+  .hero-pill {
+    font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
+    color: rgba(200,221,208,0.7);
+    border: 1px solid rgba(200,221,208,0.25);
+    padding: 8px 18px; border-radius: 40px;
+  }
+  .hero-line { width: 48px; height: 1px; background: var(--gold); margin: 0 auto 40px; }
+  .hero-promise {
+    font-size: 17px; line-height: 1.8;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 52px; max-width: 560px;
+    margin-left: auto; margin-right: auto;
+  }
+  .hero-promise strong { color: var(--white); font-weight: 500; }
+  .btn-primary {
+    display: inline-block; background: var(--gold); color: var(--white);
+    font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+    padding: 20px 48px; border-radius: 2px; text-decoration: none;
+    transition: background .2s, transform .15s; border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: #A0804F; transform: translateY(-2px); }
+
+  /* ── SHARED ── */
+  .section-tag {
+    font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--gold); font-weight: 400; margin-bottom: 48px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .section-tag::after {
+    content: ''; flex: 1; height: 1px; background: var(--warm); max-width: 160px;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--white); padding: 96px 72px; }
+  .testimonials-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .testimonial-card { background: var(--ivory); border-radius: 3px; padding: 40px; position: relative; }
+  .testimonial-card::before {
+    content: '\201C'; font-family: var(--serif); font-size: 96px;
+    color: var(--green-lt); position: absolute; top: 8px; left: 28px; line-height: 1;
+  }
+  .testimonial-text {
+    font-family: var(--serif); font-size: 19px; font-style: italic;
+    line-height: 1.65; color: var(--dark); margin-bottom: 24px; padding-top: 36px;
+  }
+  .testimonial-author { font-size: 13px; color: var(--mid); }
+  .testimonial-author strong { display: block; color: var(--green); font-weight: 500; margin-bottom: 2px; }
+
+  /* ── PAIN ── */
+  .pain { background: var(--ivory); padding: 96px 72px; }
+  .pain-inner { max-width: 900px; margin: 0 auto; }
+  .pain-heading {
+    font-family: var(--serif); font-size: clamp(40px, 5vw, 64px);
+    font-weight: 300; line-height: 1.1; color: var(--dark); margin-bottom: 56px;
+  }
+  .pain-heading em { font-style: italic; color: var(--green); }
+  .pain-items { display: flex; flex-direction: column; }
+  .pain-item {
+    display: flex; align-items: flex-start; gap: 24px;
+    padding: 28px 0; border-bottom: 1px solid var(--warm);
+  }
+  .pain-item:first-child { border-top: 1px solid var(--warm); }
+  .pain-x {
+    width: 32px; height: 32px; border: 1px solid #D5A88A; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px; color: var(--gold); font-size: 13px;
+  }
+  .pain-text { font-size: 17px; line-height: 1.65; color: var(--mid); }
+  .pain-text strong { color: var(--dark); font-weight: 500; }
+  .pain-pivot {
+    margin-top: 56px; background: var(--green); border-radius: 3px;
+    padding: 44px 52px; display: flex; align-items: center; gap: 36px;
+  }
+  .pain-pivot-line { width: 2px; height: 64px; background: var(--gold); flex-shrink: 0; }
+  .pain-pivot p { font-family: var(--serif); font-size: 24px; font-style: italic; color: #C8DDD0; line-height: 1.5; }
+  .pain-pivot p strong { color: var(--white); font-style: normal; font-weight: 400; }
+
+  /* ── MODULES ── */
+  .modules { background: var(--warm); padding: 96px 72px; }
+  .modules-title {
+    font-family: var(--serif); font-size: clamp(40px, 5vw, 60px);
+    font-weight: 300; line-height: 1.05; color: var(--dark); margin-bottom: 56px;
+  }
+  .modules-list { display: flex; flex-direction: column; gap: 3px; }
+  .module-row {
+    background: var(--white); padding: 36px 40px;
+    display: flex; align-items: flex-start; gap: 36px;
+    transition: background .2s;
+  }
+  .module-row:hover { background: var(--green-xs); }
+  .module-num {
+    font-family: var(--serif); font-size: 56px; font-weight: 300;
+    color: var(--green-lt); line-height: 1; flex-shrink: 0; width: 64px;
+    transition: color .2s;
+  }
+  .module-row:hover .module-num { color: var(--green-mid); }
+  .module-body { flex: 1; }
+  .module-title { font-size: 18px; font-weight: 500; color: var(--dark); margin-bottom: 8px; line-height: 1.3; }
+  .module-desc { font-size: 14px; color: var(--mid); line-height: 1.75; margin-bottom: 10px; }
+  .module-tags { font-size: 11px; letter-spacing: .06em; color: var(--green-mid); text-transform: uppercase; }
+
+  /* ── INCLUDES ── */
+  .includes { background: var(--green); padding: 80px 72px; }
+  .includes-title {
+    font-family: var(--serif); font-size: clamp(36px, 4vw, 52px);
+    font-weight: 300; color: var(--white); margin-bottom: 48px; line-height: 1.1;
+  }
+  .includes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .include-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    font-size: 16px; color: rgba(200,221,208,0.85); line-height: 1.6;
+  }
+  .include-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0; margin-top: 8px;
+  }
+
+  /* ── ABOUT ── */
+  .about { background: var(--ivory); padding: 96px 72px; }
+  .about-inner { max-width: 680px; }
+  .about-name {
+    font-family: var(--serif); font-size: clamp(44px, 5vw, 68px);
+    font-weight: 300; color: var(--dark); line-height: 1.05; margin-bottom: 8px;
+  }
+  .about-name em { font-style: italic; color: var(--green); }
+  .about-role { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: 40px; }
+  .about-bio { font-size: 17px; line-height: 1.9; color: var(--mid); margin-bottom: 20px; }
+  .about-bio strong { color: var(--dark); font-weight: 400; }
+  .about-quote { margin-top: 44px; border-left: 2px solid var(--gold); padding-left: 28px; }
+  .about-quote p { font-family: var(--serif); font-size: 22px; font-style: italic; color: var(--dark); line-height: 1.5; }
+
+  /* ── PRICE ── */
+  .price-section { background: var(--warm); padding: 96px 72px; }
+  .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 900px; margin: 0 auto; }
+  .price-box {
+    background: var(--green); border-radius: 3px; padding: 48px;
+  }
+  .price-box.secondary { background: var(--white); border: 1px solid var(--warm); }
+  .price-eye { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: rgba(200,221,208,0.7); margin-bottom: 12px; font-weight: 400; }
+  .price-box.secondary .price-eye { color: var(--light); }
+  .price-name { font-family: var(--serif); font-size: 22px; font-weight: 300; color: var(--white); margin-bottom: 8px; line-height: 1.2; }
+  .price-box.secondary .price-name { color: var(--dark); }
+  .price-amount { font-family: var(--serif); font-size: 60px; font-weight: 300; color: var(--white); line-height: 1; margin-bottom: 8px; }
+  .price-box.secondary .price-amount { color: var(--green); }
+  .price-detail { font-size: 13px; color: rgba(200,221,208,0.65); line-height: 1.7; margin-bottom: 32px; }
+  .price-box.secondary .price-detail { color: var(--mid); }
+  .btn-primary-lg {
+    display: block; width: 100%; background: var(--gold); color: var(--white);
+    font-size: 14px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase;
+    padding: 20px 40px; border-radius: 2px; text-decoration: none;
+    transition: background .2s; border: none; cursor: pointer; text-align: center;
+  }
+  .btn-primary-lg:hover { background: #A0804F; }
+  .btn-secondary-lg {
+    display: block; width: 100%; background: transparent; color: var(--green);
+    font-size: 14px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase;
+    padding: 20px 40px; border-radius: 2px; text-decoration: none;
+    border: 1.5px solid var(--green); transition: all .2s; text-align: center;
+  }
+  .btn-secondary-lg:hover { background: var(--green); color: var(--white); }
+
+  /* ── FAQ ── */
+  .faq { background: var(--white); padding: 80px 72px; }
+  .faq-inner { max-width: 760px; }
+  .faq-item { border-bottom: 1px solid var(--warm); padding: 28px 0; }
+  .faq-item:first-of-type { border-top: 1px solid var(--warm); }
+  .faq-q { font-size: 17px; font-weight: 500; color: var(--dark); margin-bottom: 10px; }
+  .faq-a { font-size: 15px; color: var(--mid); line-height: 1.8; }
+
+  /* ── CLOSING ── */
+  .closing { background: var(--green); padding: 112px 72px; text-align: center; }
+  .closing-quote {
+    font-family: var(--serif); font-size: clamp(28px, 4vw, 48px);
+    font-style: italic; font-weight: 300; color: var(--white);
+    line-height: 1.35; max-width: 680px; margin: 0 auto 16px;
+  }
+  .closing-attr { font-size: 13px; color: rgba(200,221,208,0.5); letter-spacing: .06em; margin-bottom: 60px; }
+  .closing .btn-primary { margin: 0 auto; display: inline-block; }
+  .closing-contact { font-size: 13px; color: rgba(200,221,208,0.4); margin-top: 28px; }
+
+  /* ── FOOTER ── */
+  footer { background: #1A1A17; padding: 28px 72px; display: flex; justify-content: space-between; align-items: center; }
+  footer p { font-size: 12px; color: rgba(255,255,255,0.25); }
+
+  /* ── REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .65s ease, transform .65s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    .hero { padding: 80px 28px; min-height: auto; }
+    .testimonials { padding: 64px 24px; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .pain { padding: 64px 24px; }
+    .pain-pivot { flex-direction: column; gap: 20px; padding: 32px 28px; }
+    .modules { padding: 64px 24px; }
+    .module-row { flex-direction: column; gap: 12px; padding: 28px 24px; }
+    .includes { padding: 64px 24px; }
+    .includes-grid { grid-template-columns: 1fr; }
+    .about { padding: 64px 24px; }
+    .price-section { padding: 64px 24px; }
+    .price-grid { grid-template-columns: 1fr; }
+    .faq { padding: 64px 24px; }
+    .closing { padding: 80px 24px; }
+    footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow reveal">Ailin Herrera · Taller de Fotografía · Online · 4 Encuentros</p>
+    <h1 class="hero-title reveal">Cuando la Cámara<br><em>Hace Click</em></h1>
+    <p class="hero-tagline reveal">Ese momento en el que todo se ordena.<br>Dejás de adivinar… y empezás a entender.</p>
+    <div class="hero-pills reveal">
+      <span class="hero-pill">Desde cero</span>
+      <span class="hero-pill">Modo manual</span>
+      <span class="hero-pill">En vivo por Zoom</span>
+      <span class="hero-pill">Salida fotográfica opcional</span>
+    </div>
+    <div class="hero-line reveal"></div>
+    <p class="hero-promise reveal">
+      Un recorrido de 4 encuentros donde aprendés a usar tu cámara en modo manual,
+      <strong>sin tecnicismos ni complicaciones.</strong>
+      Con tiempo para entender, practicar y encontrarte con tu propia mirada.
+    </p>
+    <div class="reveal">
+      <a href="https://wa.me/5491137853518" class="btn-primary">Quiero anotarme — escribime</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <p class="section-tag reveal">Lo que dicen las alumnas</p>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <p class="testimonial-text">"Cuando comencé no sabía absolutamente nada de fotografía. Hoy en día es mi trabajo y mi pasión. Gracias Ailin por ser tan amable, tan cariñosa y por seguir enseñándome cuando tengo alguna duda."</p>
+      <div class="testimonial-author">
+        <strong>Noelia Mende</strong>Fotógrafa · alumna de Ailin
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <p class="testimonial-text">"Ailin es tan clara y aporta además de la técnica, su mirada única que te hace amar la fotografía. Me ayudó mucho para animarme y seguir creciendo."</p>
+      <div class="testimonial-author">
+        <strong>Agustina</strong>Fotógrafa · alumna de Ailin
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN -->
+<section class="pain">
+  <div class="pain-inner">
+    <h2 class="pain-heading reveal">¿Te suena<br><em>algo de esto?</em></h2>
+    <div class="pain-items">
+      <div class="pain-item reveal">
+        <div class="pain-x">✕</div>
+        <p class="pain-text"><strong>Tus fotos no salen como las imaginás.</strong> Oscuras, quemadas, sin vida. Y no sabés por qué.</p>
+      </div>
+      <div class="pain-item reveal">
+        <div class="pain-x">✕</div>
+        <p class="pain-text"><strong>Volvés al automático</strong> porque el modo manual te da miedo o no te sale como te gustaría.</p>
+      </div>
+      <div class="pain-item reveal">
+        <div class="pain-x">✕</div>
+        <p class="pain-text"><strong>Ya viste tutoriales en YouTube</strong> y no te quedó nada claro.</p>
+      </div>
+    </div>
+    <div class="pain-pivot reveal">
+      <div class="pain-pivot-line"></div>
+      <p>No es tu culpa. Es que nadie te explicó con orden y con calma.<br><strong>Eso es exactamente lo que hace este taller.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section class="modules">
+  <h2 class="modules-title reveal">El programa,<br><em>encuentro por encuentro.</em></h2>
+  <div class="modules-list">
+    <div class="module-row reveal">
+      <div class="module-num">01</div>
+      <div class="module-body">
+        <h3 class="module-title">La cámara en tus manos</h3>
+        <p class="module-desc">Entendemos cómo está compuesta la cámara réflex, qué hace cada parte y cómo empezar a hablar su idioma. Vemos formatos de imagen, resolución y calidad. Cómo funcionan los lentes y qué podés lograr con ellos.</p>
+        <p class="module-tags">Partes de la cámara · Formatos de imagen · Resolución · Tipos de lentes</p>
+      </div>
+    </div>
+    <div class="module-row reveal">
+      <div class="module-num">02</div>
+      <div class="module-body">
+        <h3 class="module-title">El triángulo de exposición</h3>
+        <p class="module-desc">ISO, velocidad de obturación y diafragma: los tres elementos que trabajan juntos. Entendemos cómo relacionarlos y cuándo priorizar cada uno.</p>
+        <p class="module-tags">Apertura de diafragma · Profundidad de campo · ISO · Velocidad de obturación</p>
+      </div>
+    </div>
+    <div class="module-row reveal">
+      <div class="module-num">03</div>
+      <div class="module-body">
+        <h3 class="module-title">Composición</h3>
+        <p class="module-desc">Porque no alcanza con exponer bien una foto: el secreto está en saber qué ponés dentro del cuadro y por qué. Entrenamos el ojo para que la cámara transmita lo que vos ya ves. Sumamos balance de blancos y tipos de luz.</p>
+        <p class="module-tags">Reglas de composición · Balance de blancos · Luz natural y artificial</p>
+      </div>
+    </div>
+    <div class="module-row reveal">
+      <div class="module-num">04</div>
+      <div class="module-body">
+        <h3 class="module-title">Edición en Lightroom</h3>
+        <p class="module-desc">Trabajamos sobre las fotos que hicimos durante la cursada. Aprendemos a editar con intención: potenciando la emoción de la imagen.</p>
+        <p class="module-tags">Lightroom · Edición con intención · Nuestras propias fotos</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INCLUDES -->
+<section class="includes">
+  <h2 class="includes-title reveal">Incluido en<br>el taller completo</h2>
+  <div class="includes-grid">
+    <div class="include-item reveal">
+      <div class="include-dot"></div>
+      <span>4 encuentros en vivo por Zoom — con acompañamiento real</span>
+    </div>
+    <div class="include-item reveal">
+      <div class="include-dot"></div>
+      <span>Material de estudio en PDF por encuentro</span>
+    </div>
+    <div class="include-item reveal">
+      <div class="include-dot"></div>
+      <span>Videos grabados de cada clase para repasar</span>
+    </div>
+    <div class="include-item reveal">
+      <div class="include-dot"></div>
+      <span>Acceso a grupo de consultas post-taller</span>
+    </div>
+    <div class="include-item reveal">
+      <div class="include-dot"></div>
+      <span>Grupos reducidos — atención personalizada</span>
+    </div>
+    <div class="include-item reveal">
+      <div class="include-dot"></div>
+      <span>Salida fotográfica opcional en campo (precio aparte)</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="about-inner">
+    <h2 class="about-name reveal">Ailin<br><em>Herrera</em></h2>
+    <p class="about-role reveal">Fotógrafa Profesional</p>
+    <p class="about-bio reveal">Trabajo con familias y marcas. También doy mentorías y cursos. <strong>La fotografía es mi trabajo diario.</strong> Lo que te enseño en este taller es exactamente lo que uso cada vez que salgo a fotografiar.</p>
+    <div class="about-quote reveal">
+      <p>"Un espacio para aprender a fotografiar lo que se siente, no solo lo que se ve."</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section class="price-section" id="precio">
+  <p class="section-tag reveal" style="justify-content:center; margin-bottom:48px">Inversión</p>
+  <div class="price-grid">
+    <div class="price-box reveal">
+      <p class="price-eye">Taller completo</p>
+      <p class="price-name">Cuando la Cámara Hace Click</p>
+      <p class="price-amount">$165.000</p>
+      <p class="price-detail">4 encuentros en vivo · Videos grabados · PDF · Grupo de consultas post-taller</p>
+      <a href="https://wa.me/5491137853518" class="btn-primary-lg">Quiero anotarme →</a>
+    </div>
+    <div class="price-box secondary reveal">
+      <p class="price-eye">Bonus opcional</p>
+      <p class="price-name">Salida fotográfica en campo</p>
+      <p class="price-amount">$75.000</p>
+      <p class="price-detail">Haras San Pablo · General Rodríguez · 3 horas · Práctica guiada · Fotos para tu portfolio</p>
+      <a href="https://wa.me/5491137853518" class="btn-secondary-lg">Consultar disponibilidad →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="faq-inner">
+    <p class="section-tag reveal">Preguntas frecuentes</p>
+    <div class="faq-item reveal">
+      <p class="faq-q">¿Sirve mi cámara?</p>
+      <p class="faq-a">Si tiene la M en el dial de modos, sirve. Réflex, mirrorless, cualquier marca. No necesitás equipo caro — necesitás entender cómo usarlo.</p>
+    </div>
+    <div class="faq-item reveal">
+      <p class="faq-q">¿Las clases quedan grabadas?</p>
+      <p class="faq-a">Sí. Cada encuentro queda grabado para que puedas repasar cuando quieras.</p>
+    </div>
+    <div class="faq-item reveal">
+      <p class="faq-q">¿Cuántas personas hay en cada grupo?</p>
+      <p class="faq-a">Los grupos son reducidos a propósito — para que tengas atención real y puedas preguntar sin vergüenza.</p>
+    </div>
+    <div class="faq-item reveal">
+      <p class="faq-q">¿La salida en campo es obligatoria?</p>
+      <p class="faq-a">No, es opcional. Se hace en el Haras San Pablo, General Rodríguez, y tiene un costo aparte de $75.000. Es una experiencia de 3 horas donde ponés en práctica todo lo aprendido y te llevás fotos para tu portfolio.</p>
+    </div>
+    <div class="faq-item reveal">
+      <p class="faq-q">¿Necesito experiencia previa?</p>
+      <p class="faq-a">No. El taller arranca desde cero. Lo único que necesitás es una cámara con modo Manual.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <p class="closing-quote reveal">"Ese momento en el que todo se ordena.<br>Dejás de adivinar… y empezás a entender."</p>
+  <p class="closing-attr reveal">— Ailin Herrera</p>
+  <div class="reveal">
+    <a href="https://wa.me/5491137853518" class="btn-primary">Quiero anotarme — escribime →</a>
+    <p class="closing-contact">WhatsApp · Instagram</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Ailin Herrera · Fotografía</p>
+  <p>Taller online en vivo · 4 encuentros</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
